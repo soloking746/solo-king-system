@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solo King | Permanent Memory System</title>
+    <style>
+        :root { --bg:#0a0f1a; --card:#162033; --primary:#00d4ff; --accent:#ffd700; --text:#fff; }
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+        body{background:var(--bg);color:var(--text);overflow-x:hidden}
+        
+        /* HEADER */
+        header{position:fixed;top:0;width:100%;padding:20px;z-index:1000;display:flex;justify-content:space-between;align-items:center;background:rgba(10,15,26,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1)}
+        .logo{font-size:1.5em;font-weight:bold;color:var(--accent);text-shadow:0 0 10px var(--accent)}
+        
+        /* HERO */
+        .hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;background:radial-gradient(circle,#1a253a 0%,#0a0f1a 100%)}
+        .hero h1{font-size:3em;margin-bottom:20px;line-height:1.2}
+        .hero span{color:var(--accent)}
+        .stats-bar{display:flex;gap:20px;margin-top:30px;padding:20px;background:rgba(255,255,255,0.1);border-radius:15px}
+        .stat-item{text-align:center}
+        .stat-num{font-size:2.5em;font-weight:bold;color:var(--primary)}
+        .stat-label{font-size:0.8em;color:#aab2c0;text-transform:uppercase}
+        
+        /* BUTTONS */
+        .btn-main{padding:15px 40px;background:linear-gradient(90deg,var(--primary),#0088ff);color:white;border:none;border-radius:50px;font-size:1.1em;font-weight:bold;cursor:pointer;text-decoration:none;transition:0.3s;box-shadow:0 0 20px rgba(0,212,255,0.4);margin:20px}
+        .btn-main:hover{transform:scale(1.1);box-shadow:0 0 30px rgba(0,212,255,0.6)}
+        .btn-save{background:var(--accent);color:black}
+        
+        /* SECTIONS */
+        section{padding:80px 20px;max-width:1000px;margin:0 auto}
+        h2{font-size:2.5em;margin-bottom:40px;text-align:center;color:var(--primary)}
+        h2::after{content:'';display:block;width:60px;height:3px;background:var(--accent);margin:10px auto}
+        
+        /* ABOUT */
+        .about-card{background:var(--card);padding:40px;border-radius:20px;text-align:center}
+        
+        /* SKILLS */
+        .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:40px}
+        .skill-card{background:var(--card);padding:30px;border-radius:15px;text-align:center;transition:0.3s}
+        .skill-card:hover{transform:translateY(-10px);border-color:var(--primary)}
+        .skill-icon{font-size:3em;margin-bottom:15px;display:block}
+        
+        /* SAVE STATUS */
+        .save-status{position:fixed;bottom:20px;right:20px;background:#00aa00;color:white;padding:15px;border-radius:10px;z-index:999;display:none;box-shadow:0 5px 20px rgba(0,0,0,0.3)}
+        
+        /* NO DATA MESSAGE */
+        .no-data{background:#ff4444;color:white;padding:20px;border-radius:10px;margin:20px 0;text-align:center}
+        
+        @media(max-width:768px){.hero h1{font-size:2em}.stats-bar{flex-direction:column;gap:15px}}    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">SOLO KING 👑</div>
+    <button onclick="saveAllData()" class="btn-main btn-save">💾 SAVE ALL DATA</button>
+</header>
+
+<section id="home" class="hero">
+    <h1>I Build <span>Digital Masterships</span></h1>
+    <p>Hello, मैं एक Dreamer हूँ जो मेहनत से सफलता की राह पर चल रहा है।</p>
+    
+    <!-- PERMANENT STATS (NEVER DELETE) -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-num" id="xpDisplay">0</div>
+            <div class="stat-label">Total XP Earned</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" id="levelDisplay">1</div>
+            <div class="stat-label">Player Level</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" id="tasksCompleted">0</div>
+            <div class="stat-label">Tasks Completed</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-num" id="hoursWorked">0</div>
+            <div class="stat-label">Hours Worked</div>
+        </div>
+    </div>
+    
+    <br>
+    <a href="#contact" class="btn-main">HIRE ME</a>
+    <button onclick="addXP(500)" class="btn-main btn-save">+ ADD 500 XP (TEST)</button>
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="about-card">
+        <p>मेरा सफर शुरू हुआ एक सपने के साथ—अपनी माँ की खुशी के लिए बड़ी उड़ान भरना। मैं Web Development सीख रहा हूँ क्योंकि मुझे लगता है कि यह दुनिया बदलने का सबसे ताकतवर हथियार है।</p>
+        <br><strong style="color:var(--primary)">✅ MY DATA IS PERMANENTLY STORED!</strong>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills-grid">
+        <div class="skill-card"><span class="skill-icon">💻</span><div class="skill-title">Web Development</div><div class="skill-desc">Building responsive websites</div></div>        <div class="skill-card"><span class="skill-icon">📱</span><div class="skill-title">Mobile First</div><div class="skill-desc">Works perfectly on every device</div></div>
+        <div class="skill-card"><span class="skill-icon">🎨</span><div class="skill-title">UI Design</div><div class="skill-desc">Beautiful user interfaces</div></div>
+        <div class="skill-card"><span class="skill-icon">🚀</span><div class="skill-title">SEO Basics</div><div class="skill-desc">Optimizing for search engines</div></div>
+    </div>
+</section>
+
+<section id="dataHistory">
+    <h2>Data History Log</h2>
+    <div class="about-card">
+        <div id="historyLog"></div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2024 SOLO KING SYSTEM.</p>
+    <p>All Your Points Are Permanently Saved ✓</p>
+</footer>
+
+<div id="saveStatus" class="save-status">
+    💾 Data Saved Successfully!
+</div>
+
+<script>
+// --- PERMANENT MEMORY SYSTEM ---
+
+// Initialize Player Data (Never Lost!)
+let playerData = {
+    xp: 0,
+    level: 1,
+    tasksCompleted: 0,
+    hoursWorked: 0,
+    lastSaveDate: new Date().toISOString(),
+    history: []
+};
+
+// Load from Memory (Runs When Page Opens)
+function loadPermanentMemory() {
+    const savedData = localStorage.getItem("soloKingPortfolio");
+    if(savedData){
+        try{
+            const parsed = JSON.parse(savedData);
+            // Update only new fields
+            playerData.xp = parsed.xp || playerData.xp;
+            playerData.level = parsed.level || playerData.level;
+            playerData.tasksCompleted = parsed.tasksCompleted || playerData.tasksCompleted;
+            playerData.hoursWorked = parsed.hoursWorked || playerData.hoursWorked;
+            playerData.history = parsed.history || [];
+            
+            showSavedNotice();
+        }catch(e){console.log("New Session Started");}    }else{
+        showNewNotice();
+    }
+    updateStatsDisplay();
+    logHistory("System Initialized", "success");
+}
+
+// Save Everything to Browser (Never Deletes)
+function saveAllData(){
+    playerData.lastSaveDate = new Date().toISOString();
+    localStorage.setItem("soloKingPortfolio", JSON.stringify(playerData));
+    showSaveNotification();
+    logHistory(`Data Saved at ${new Date().toLocaleTimeString()}`, "success");
+}
+
+// Add XP (Always Stored)
+function addXP(amount){
+    playerData.xp += amount;
+    checkLevelUp();
+    updateStatsDisplay();
+    saveAllData();
+    logHistory(`Added +${amount} XP`, "gold");
+}
+
+// Check Level Up
+function checkLevelUp(){
+    if(playerData.xp >= playerData.level * 50000){
+        playerData.level++;
+        logHistory(`LEVEL UP! Now Level ${playerData.level}`, "green");
+    }
+}
+
+// Update Display
+function updateStatsDisplay(){
+    document.getElementById("xpDisplay").innerText = formatNum(playerData.xp);
+    document.getElementById("levelDisplay").innerText = playerData.level;
+    document.getElementById("tasksCompleted").innerText = playerData.tasksCompleted;
+    document.getElementById("hoursWorked").innerText = playerData.hoursWorked;
+}
+
+// Format Numbers (K, M)
+function formatNum(num){
+    return num >= 1000 ? (num/1000).toFixed(1)+"k" : num.toString();
+}
+
+// Log System Events
+function logHistory(message,type){
+    const entry = {date:new Date().toISOString(),message,type};
+    playerData.history.push(entry);
+    if(playerData.history.length > 50) playerData.history.shift(); // Keep last 50 logs    displayHistory();
+}
+
+// Show History on Screen
+function displayHistory(){
+    const container = document.getElementById("historyLog");
+    container.innerHTML = "";
+    playerData.history.slice().reverse().forEach(log=>{
+        container.innerHTML += `<div style="padding:10px;border-bottom:1px solid rgba(255,255,255,0.1);">${new Date(log.date).toLocaleString()} - ${log.message}</div>`;
+    });
+}
+
+// Notifications
+function showSaveNotification(){
+    const el = document.getElementById("saveStatus");
+    el.style.display = "block";
+    setTimeout(()=>el.style.display="none",2000);
+}
+function showSavedNotice(){
+    alert("✅ Welcome Back! All Your Data Is Secure!");
+}
+function showNewNotice(){
+    alert("✨ New Session Started! Your Progress Will Be Saved Automatically.");
+}
+
+// Auto-Save Every 30 Seconds (Never Misses!)
+setInterval(saveAllData, 30000);
+
+// Track Time Spent (Auto Increment Hours)
+setInterval(()=>{
+    playerData.hoursWorked += (1/60); // Add 1 minute per hour
+    updateStatsDisplay();
+    saveAllData();
+}, 60000);
+
+// Initialize on Page Load
+window.onload = function(){loadPermanentMemory();};
+
+// Save Before Leaving Window
+window.addEventListener('beforeunload', saveAllData);
+</script>
+</body>
+  </html>
