@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Solo King - The Ultimate System</title>
+    <style>
+        :root { --bg: #000; --cyan: #00f2ff; --red: #ff003c; --gold: #ffcc00; --purple: #8a2be2; }
+        body { margin: 0; background: var(--bg); color: #fff; font-family: 'Orbitron', sans-serif; overflow: hidden; }
+        #app { padding: 20px; display: none; height: 100vh; position: relative; box-sizing: border-box; }
+        .header { text-align: center; border-bottom: 2px solid var(--cyan); margin-bottom: 15px; padding-bottom: 10px; }
+        .project-title { font-size: 0.6em; color: var(--gold); letter-spacing: 4px; text-transform: uppercase; }
+        
+        /* STATS GRID */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
+        .stat-box { background: rgba(0, 242, 255, 0.05); border: 1px solid var(--cyan); padding: 12px; text-align: center; border-radius: 8px; box-shadow: 0 0 15px rgba(0, 242, 255, 0.2); }
+        .num { font-size: 1.6em; font-weight: bold; color: #fff; }
+        .label { font-size: 0.6em; color: var(--cyan); margin-top: 5px; }
+
+        /* XP PROGRESS */
+        .xp-container { margin: 15px 0; }
+        .xp-bar { width: 100%; height: 12px; background: #111; border-radius: 6px; border: 1px solid #333; overflow: hidden; position: relative; }
+        #xpFill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--purple)); transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        /* MISSION HISTORY */
+        .log-header { font-size: 0.9em; color: var(--gold); margin-top: 20px; border-left: 3px solid var(--gold); padding-left: 10px; }
+        #log { height: 220px; overflow-y: auto; margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.02); border: 1px solid #222; border-radius: 5px; font-size: 0.8em; }
+        .log-entry { margin-bottom: 8px; border-bottom: 1px solid #111; padding-bottom: 5px; color: #ccc; }
+
+        /* FULLSCREEN MISSION OVERLAY */
+        #questOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); z-index: 9999; display: none; flex-direction: column; justify-content: center; align-items: center; padding: 30px; box-sizing: border-box; text-align: center; }
+        .warning { color: var(--red); font-size: 1.2em; letter-spacing: 5px; animation: flash 0.5s infinite; }
+        @keyframes flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .q-name { font-size: 2em; margin: 15px 0; color: #fff; text-shadow: 0 0 10px var(--cyan); }
+        .timer { font-size: 7em; font-weight: bold; color: #fff; margin: 10px 0; }
+        .input-proof { width: 100%; padding: 15px; background: #111; border: 1px solid var(--cyan); color: #fff; border-radius: 8px; margin-bottom: 20px; font-size: 1em; outline: none; }
+        .btn-confirm { background: var(--cyan); color: #000; padding: 18px 0; width: 100%; border: none; font-size: 1.3em; font-weight: bold; cursor: pointer; border-radius: 8px; box-shadow: 0 0 25px var(--cyan); text-transform: uppercase; }
+
+        #boot { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: radial-gradient(circle, #0a0a0a 0%, #000 100%); }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="boot">
+    <h1 style="color:var(--cyan); letter-spacing:12px; margin-bottom:10px;">SOLO KING</h1>
+    <div style="color:var(--gold); font-size:0.8em; margin-bottom:40px;">[ SYSTEM INITIALIZATION ]</div>
+    <button onclick="startSystem()" style="background:none; border:2px solid var(--cyan); color:var(--cyan); padding:15px 50px; cursor:pointer; font-family:'Orbitron'; font-weight:bold; letter-spacing:2px; transition:0.3s;">CORE SYNC</button>
+</div>
+
+<div id="app">
+    <div class="header">
+        <div class="project-title">Project: Global Dominance</div>
+        <h2 style="margin:5px 0; letter-spacing:2px;">PLAYER STATUS</h2>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-box"><div class="num" id="rank">E</div><div class="label">RANK</div></div>
+        <div class="stat-box"><div class="num" id="lvl">1</div><div class="label">LEVEL</div></div>
+        <div class="stat-box"><div class="num" id="xp">0</div><div class="label">EXP</div></div>
+    </div>
+
+    <div class="xp-container">
+        <div style="font-size:0.7em; color:var(--cyan); margin-bottom:5px; display:flex; justify-content:space-between;">
+            <span>PROGRESS TO NEXT LEVEL</span>
+            <span id="xpPercent">0%</span>
+        </div>
+        <div class="xp-bar"><div id="xpFill"></div></div>
+    </div>
+
+    <div class="log-header">MISSION RECAP</div>
+    <div id="log"></div>
+</div>
+
+<div id="questOverlay">
+    <div class="warning">⚠️ CRITICAL MISSION ⚠️</div>
+    <div class="q-name" id="qTitle">WAKE UP</div>
+    <div class="timer" id="timerDisplay">30</div>
+    <input type="text" id="proofInput" class="input-proof" placeholder="आपने क्या किया? (सबूत लिखें)" autocomplete="off">
+    <button onclick="submitMission()" class="btn-confirm">ACCEPT & UPDATE</button>
+</div>
+
+<script>
+    let state = { xp: 0, lvl: 1, rank: 'E', logs: [] };
+    let activeQ = -1, timerInt;
+
+    const schedule = [
+        {h: 5, m: 0, t: "नींद का त्याग (Awakening)", xp: 3000},
+        {h: 5, m: 30, t: "शारीरिक सुदृढ़ीकरण (Workout)", xp: 1500},
+        {h: 7, m: 0, t: "DEEP WORK: प्रोजेक्ट निर्माण", xp: 4000},
+        {h: 15, m: 0, t: "SKILL UP: नई शक्ति ब्लॉक", xp: 4000},
+        {h: 21, m: 0, t: "STRATEGY: कल का खाका", xp: 1000}
+    ];
+
+    function startSystem() {
+        document.getElementById("boot").style.display = "none";
+        document.getElementById("app").style.display = "block";
+        loadData();
+        setInterval(masterPulse, 1000);
+        speak("सिस्टम सक्रिय। स्वागत है सोलो किंग। अब कोई बहाना नहीं चलेगा।");
+        if (Notification.permission !== "granted") Notification.requestPermission();
+    }
+
+    function masterPulse() {
+        let now = new Date();
+        let currentTime = now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0');
+        
+        schedule.forEach((q, i) => {
+            if (currentTime === (q.h.toString().padStart(2, '0') + ":" + q.m.toString().padStart(2, '0')) && 
+                now.getSeconds() === 0 && !isDoneToday(i)) {
+                openMission(i);
+            }
+        });
+    }
+
+    function openMission(i) {
+        activeQ = i;
+        let timeLeft = 30;
+        document.getElementById("qTitle").innerText = schedule[i].t;
+        document.getElementById("questOverlay").style.display = "flex";
+        document.getElementById("proofInput").value = "";
+        
+        speak("सावधान सोलो किंग! नया मिशन शुरू हो चुका है। 30 सेकंड के भीतर एक्शन रिपोर्ट दें।");
+        
+        clearInterval(timerInt);
+        timerInt = setInterval(() => {
+            timeLeft--;
+            document.getElementById("timerDisplay").innerText = timeLeft;
+            if (timeLeft % 5 === 0 && timeLeft > 0) speak("समय समाप्त हो रहा है!");
+            if (timeLeft <= 0) autoPenalty();
+        }, 1000);
+    }
+
+    function submitMission() {
+        let proof = document.getElementById("proofInput").value.trim();
+        if (proof.length < 3) {
+            speak("सबूत बहुत छोटा है। क्या आप झूठ बोल रहे हैं?");
+            return;
+        }
+
+        clearInterval(timerInt);
+        let reward = schedule[activeQ].xp;
+        state.xp += reward;
+        state.logs.unshift({time: new Date().toLocaleTimeString(), task: schedule[activeQ].t, proof: proof});
+        
+        markAsDone(activeQ);
+        document.getElementById("questOverlay").style.display = "none";
+        speak("मिशन सफल। " + reward + " अनुभव अंक जोड़े गए। आप अब और शक्तिशाली हैं।");
+        updateUI();
+        saveData();
+    }
+
+    function autoPenalty() {
+        clearInterval(timerInt);
+        state.xp = Math.max(0, state.xp - 500);
+        markAsDone(activeQ);
+        document.getElementById("questOverlay").style.display = "none";
+        speak("पेनल्टी लागू! आप समय पर नहीं जागे। 500 अनुभव अंक नष्ट हो गए।");
+        updateUI();
+        saveData();
+    }
+
+    function speak(txt) {
+        let msg = new SpeechSynthesisUtterance(txt);
+        msg.lang = 'hi-IN';
+        msg.rate = 1.0;
+        window.speechSynthesis.speak(msg);
+    }
+
+    function updateUI() {
+        document.getElementById("xp").innerText = state.xp;
+        state.lvl = Math.floor(state.xp / 5000) + 1;
+        document.getElementById("lvl").innerText = state.lvl;
+        
+        let currentLevelXp = (state.lvl - 1) * 5000;
+        let progress = ((state.xp - currentLevelXp) / 5000) * 100;
+        document.getElementById("xpFill").style.width = progress + "%";
+        document.getElementById("xpPercent").innerText = Math.floor(progress) + "%";
+
+        if (state.xp >= 100000) state.rank = "S";
+        else if (state.xp >= 50000) state.rank = "A";
+        else if (state.xp >= 15000) state.rank = "B";
+        document.getElementById("rank").innerText = state.rank;
+
+        let logHtml = "";
+        state.logs.slice(0, 15).forEach(l => {
+            logHtml += `<div class="log-entry">[${l.time}] <b>${l.task}</b>: ${l.proof}</div>`;
+        });
+        document.getElementById("log").innerHTML = logHtml || "No mission records found.";
+    }
+
+    function markAsDone(i) { localStorage.setItem("soloking_task_" + i, new Date().toDateString()); }
+    function isDoneToday(i) { return localStorage.getItem("soloking_task_" + i) === new Date().toDateString(); }
+    function saveData() { localStorage.setItem("soloking_eternal_v9", JSON.stringify(state)); }
+    function loadData() {
+        let saved = localStorage.getItem("soloking_eternal_v9");
+        if (saved) {
+            state = JSON.parse(saved);
+            updateUI();
+        }
+    }
+</script>
+</body>
+</html>
